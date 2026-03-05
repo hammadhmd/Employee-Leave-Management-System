@@ -18,14 +18,10 @@
         margin-bottom: 20px;
     }
 
-    /* main layout */
-
     .dashboard-layout {
         display: flex;
         gap: 20px;
     }
-
-    /* calendar section */
 
     .calendar-section {
         width: 40%;
@@ -38,13 +34,9 @@
         margin-top: 10px;
     }
 
-    /* leave request section */
-
     .requests-section {
         width: 60%;
     }
-
-    /* summary cards */
 
     .info-row {
         display: flex;
@@ -60,8 +52,6 @@
         text-align: center;
     }
 
-    /* table */
-
     table {
         width: 100%;
         background: white;
@@ -70,7 +60,7 @@
     }
 
     th, td {
-        padding: 8px;
+        padding: 6px;
         text-align: center;
         border-bottom: 1px solid #ddd;
     }
@@ -106,7 +96,9 @@
         background: #27ae60;
         color: white;
         border: none;
-        padding: 5px 8px;
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 3px;
         cursor: pointer;
     }
 
@@ -114,8 +106,25 @@
         background: #e74c3c;
         color: white;
         border: none;
-        padding: 5px 8px;
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 3px;
         cursor: pointer;
+    }
+
+    /* button alignment */
+
+    .action-btns {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    /* reason column */
+
+    .reason-col {
+        max-width: 180px;
+        word-wrap: break-word;
     }
 </style>
 
@@ -171,6 +180,7 @@
                 <th>Type</th>
                 <th>Start</th>
                 <th>End</th>
+                <th>Reason</th>
                 <th>Status</th>
                 <th>Action</th>
             </tr>
@@ -186,6 +196,8 @@
                     <td>@Model[i].StartDate.ToShortDateString()</td>
 
                     <td>@Model[i].EndDate.ToShortDateString()</td>
+
+                    <td class="reason-col">@Model[i].Reason</td>
 
                     <td>
 
@@ -206,18 +218,22 @@
 
                     <td>
 
-                        @if (Model[i].LeaveStatus == "Pending")
-                        {
-                            <button class="btn-approve"
-                                    onclick="updateStatus(@Model[i].LeaveId,'Approved')">
-                                Approve
-                            </button>
+                        <div class="action-btns">
 
-                            <button class="btn-reject"
-                                    onclick="updateStatus(@Model[i].LeaveId,'Rejected')">
-                                Reject
-                            </button>
-                        }
+                            @if (Model[i].LeaveStatus == "Pending")
+                            {
+                                <button class="btn-approve"
+                                        onclick="updateStatus(@Model[i].LeaveId,'Approved')">
+                                    Approve
+                                </button>
+
+                                <button class="btn-reject"
+                                        onclick="updateStatus(@Model[i].LeaveId,'Rejected')">
+                                    Reject
+                                </button>
+                            }
+
+                        </div>
 
                     </td>
 
@@ -229,7 +245,6 @@
 
     </div>
 
-
 </div>
 
 
@@ -237,8 +252,6 @@
 @section scripts{
 
     <script>
-
-        /* calendar */
 
         document.addEventListener('DOMContentLoaded', function () {
 
@@ -256,8 +269,6 @@
 
         });
 
-
-        /* approve reject */
 
         function updateStatus(id, status) {
 
