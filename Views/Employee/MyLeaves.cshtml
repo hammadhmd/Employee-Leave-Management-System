@@ -1,0 +1,141 @@
+﻿@model List<LeaveManagementMVC.Models.LeaveRequestModel>
+
+@{
+    ViewBag.Title = "My Leaves";
+}
+
+<style>
+
+    .main-box {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .table-box {
+        width: 800px;
+        background: white;
+        padding: 20px;
+        border: 1px solid #ddd;
+    }
+
+    .page-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #2c3e50;
+        color: white;
+        padding: 8px;
+    }
+
+    td {
+        padding: 8px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+    }
+
+    .status {
+        padding: 3px 8px;
+        font-size: 12px;
+        color: white;
+    }
+
+    .status-pending {
+        background: orange;
+    }
+
+    .status-approved {
+        background: green;
+    }
+
+    .status-rejected {
+        background: red;
+    }
+
+    .btn-back {
+        margin-top: 15px;
+        padding: 7px 12px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+
+
+<div class="main-box">
+
+    <div class="table-box">
+
+        <div class="page-title">
+            My Leave Requests
+        </div>
+
+        <table>
+
+            <tr>
+                <th>Type</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Reason</th>
+                <th>Status</th>
+            </tr>
+
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="5">No leave records found</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.LeaveType</td>
+
+                        <td>@item.StartDate.ToShortDateString()</td>
+
+                        <td>@item.EndDate.ToShortDateString()</td>
+
+                        <td>@item.Reason</td>
+
+                        <td>
+
+                            @if (item.LeaveStatus == "Pending")
+                            {
+                                <span class="status status-pending">Pending</span>
+                            }
+                            else if (item.LeaveStatus == "Approved")
+                            {
+                                <span class="status status-approved">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="status status-rejected">Rejected</span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+            }
+
+        </table>
+
+        <button class="btn-back"
+                onclick="location.href='@Url.Action("Dashboard","Employee")'">
+            Back to Dashboard
+        </button>
+
+    </div>
+</div>

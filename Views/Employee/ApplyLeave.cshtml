@@ -1,0 +1,250 @@
+﻿@{
+    ViewBag.Title = "Apply Leave";
+}
+
+<style>
+
+    .main-box {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .form-box {
+        width: 800px;
+        background: white;
+        padding: 25px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .page-title {
+        font-size: 20px;
+        margin-bottom: 18px;
+        color: #2c3e50;
+    }
+
+    .input-group {
+        margin-bottom: 12px;
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    select, input, textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    .days-box {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .days-count {
+        font-weight: bold;
+        color: #2c3e50;
+    }
+
+    .btn-row {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-main {
+        flex: 1;
+        padding: 9px;
+        background: #2c3e50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-back {
+        flex: 1;
+        padding: 9px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .error-text {
+        color: red;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+</style>
+
+
+<div class="main-box">
+
+    <div class="form-box">
+
+        <div class="page-title">
+            Apply Leave
+        </div>
+
+        <div id="errorText" class="error-text"></div>
+
+        <div class="input-group">
+            <label>Leave Type</label>
+
+            <select id="leaveType">
+                <option value="">Select Leave Type</option>
+                <option value="Vacation">Vacation</option>
+                <option value="Sick">Sick</option>
+            </select>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Start Date</label>
+
+            <input type="date" id="startDate" />
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>End Date</label>
+
+            <input type="date" id="endDate" />
+
+        </div>
+
+
+        <div class="days-box">
+
+            Total Days :
+            <span class="days-count" id="totalDays">0</span>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Reason</label>
+
+<textarea id="reason" rows="3"></textarea>
+
+        </div>
+
+
+        <div class="btn-row">
+
+            <button type="button" class="btn-main" onclick="submitForm()" id="submitBtn">
+                Submit
+            </button>
+
+            <button type="button" class="btn-back"
+                    onclick="location.href='@Url.Action("Dashboard","Employee")'">
+                Back to Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section scripts{
+
+    <script>
+
+        $("#startDate,#endDate").change(function(){
+
+            var startVal=$("#startDate").val();
+            var endVal=$("#endDate").val();
+
+            if(!startVal || !endVal){
+
+                $("#totalDays").text("0");
+                return;
+
+            }
+
+            var start=new Date(startVal);
+            var end=new Date(endVal);
+
+            if(end<start){
+
+                $("#totalDays").text("0");
+                return;
+
+            }
+
+            var diff=(end-start)/(1000*60*60*24)+1;
+
+            $("#totalDays").text(diff);
+
+        });
+
+
+        function submitForm(){
+
+            var leaveType=$("#leaveType").val();
+            var startDate=$("#startDate").val();
+            var endDate=$("#endDate").val();
+            var reason=$("#reason").val();
+
+            if(!leaveType || !startDate || !endDate || !reason){
+                $("#errorText").text("All fields are required");
+                return;
+            }
+
+            if(endDate<startDate){
+                $("#errorText").text("End date cannot be before start date");
+                return;
+            }
+
+            $("#submitBtn").prop("disabled",true);
+
+            $.ajax({
+                url:'@Url.Action("ApplyLeave","Employee")',
+                type:'POST',
+                data:{
+                    leaveType:leaveType,
+                    startDate:startDate,
+                    endDate:endDate,
+                    reason:reason
+                },
+
+                success:function(response){
+                    if(response.success){
+                        $("#errorText").css("color","green");
+                        $("#errorText").text("Leave applied successfully");
+                        setTimeout(function(){
+                        window.location.href='@Url.Action("Dashboard","Employee")';
+                        },1500);
+                    }
+
+                    else{
+                        $("#errorText").text(response.message);
+                        $("#submitBtn").prop("disabled",false);
+                    }
+                },
+
+                error:function(){
+                    $("#errorText").text("Server error");
+                    $("#submitBtn").prop("disabled",false);
+                }
+            });
+        }
+
+    </script>
+
+}

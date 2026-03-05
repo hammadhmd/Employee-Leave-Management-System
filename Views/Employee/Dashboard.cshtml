@@ -1,0 +1,114 @@
+﻿@model LeaveManagementMVC.Models.UserModel
+
+@{
+    ViewBag.Title = "Employee Dashboard";
+}
+
+<style>
+
+    .main-box {
+        display: flex;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+    .dashboard-box {
+        width: 800px;
+        background: white;
+        padding: 25px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+
+    .page-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .card-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .info-card {
+        flex: 1;
+        background: #f4f4f4;
+        padding: 18px;
+        border: 1px solid #ddd;
+        text-align: center;
+        border-radius: 4px;
+    }
+
+        .info-card h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .info-card h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+    .btn-box {
+        margin-top: 10px;
+    }
+
+    .btn-main {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .btn-main:hover {
+            background: #1f2d3d;
+        }
+</style>
+
+<div class="main-box">
+
+    <div class="dashboard-box">
+
+        <div class="page-title">
+            Employee Dashboard
+        </div>
+
+        <div class="card-row">
+
+            <div class="info-card">
+                <h4>Vacation Days Left</h4>
+                <h2>@ViewBag.VacationDays</h2>
+            </div>
+
+            <div class="info-card">
+                <h4>Sick Days Left</h4>
+                <h2>@ViewBag.SickDays</h2>
+            </div>
+
+        </div>
+
+        <div class="btn-box">
+
+            <button class="btn-main"
+                    onclick="location.href='@Url.Action("ApplyLeave","Employee")'">
+                Apply Leave
+            </button>
+
+            <button class="btn-main"
+                    onclick="location.href='@Url.Action("MyLeaves","Employee")'">
+                View My Leaves
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,160 @@
+﻿@{
+    Layout = null;  
+    ViewBag.Title = "Login";
+    var savedEmail = Request.Cookies["UserEmail"] != null ? Request.Cookies["UserEmail"].Value : "";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Login - Leave Management</title>
+
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+
+    <style>
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg,#2c3e50,#4ca1af);
+            font-family: Arial, sans-serif;
+        }
+
+        /* login box */
+        .login-box {
+            width: 380px;
+            background: white;
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        /* title */
+        .title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 22px;
+            color: #2c3e50;
+        }
+
+        /* input fields */
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            height: 30px;
+            padding: 10px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        /* remember checkbox */
+        .remember-box {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        /* error message */
+        .error-text {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 10px;
+            min-height: 18px;
+        }
+
+        /* login button */
+        .btn-login {
+            width: 100%;
+            height: 42px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            background: #1f2d3d;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="title">
+            Leave Management Login
+        </div>
+
+        <div id="errorText" class="error-text"></div>
+
+        <input type="email"
+               id="email"
+               placeholder="Enter Email"
+               value="@savedEmail" />
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Password" />
+
+        <div class="remember-box">
+            <input type="checkbox" id="rememberMe" />
+            Remember Me
+        </div>
+
+        <button class="btn-login" onclick="loginUser()">
+            Login
+        </button>
+
+    </div>
+
+    <script>
+
+    function loginUser(){
+        var email = $("#email").val();
+        var password = $("#password").val();
+        var rememberMe = $("#rememberMe").is(":checked");
+
+        if(!email || !password){
+            $("#errorText").text("Please enter email and password");
+            return;
+        }
+        $.ajax({
+            url:'@Url.Action("Login","Account")',
+            type:'POST',
+            data:{
+                email:email,
+                password:password,
+                rememberMe:rememberMe
+            },
+            success:function(response){
+
+                if(response.success){
+                    window.location.href = response.redirectUrl;
+                }
+                else{
+                    $("#errorText").text("Invalid email or password");
+                }
+
+            },
+            error:function(){
+                $("#errorText").text("Server error");
+            }
+        });
+    }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Leave Management</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        /* top navbar */
+        .top-bar {
+            background-color: #2c3e50;
+            padding: 12px 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .user-box {
+            background-color: #34495e;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .btn-logout {
+            padding: 5px 12px;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+            .btn-logout:hover {
+                background-color: #c0392b;
+                text-decoration: none;
+                color: white;
+            }
+
+        .page-body {
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    @if (Session["UserId"] != null)
+    {
+        <div class="top-bar">
+
+            <div class="site-title">
+                Employee Leave Management System
+            </div>
+
+            <div class="user-area">
+
+                <div class="user-box">
+                    @Session["FullName"]
+                </div>
+
+                <a href="@Url.Action("Logout","Account")" class="btn-logout">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+    <div class="page-body">
+        @RenderBody()
+    </div>
+
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
